@@ -79,6 +79,10 @@ Setting up a python build on a CrayXE is tricky.  Here are the steps on Blue Wat
 ./build ChaNGa gni-crayxe hugepages --basedir=$BWPY_DIR/usr -j4 -O2
 </code>
 
+* Load the boost module with <code>module load boost</code>
+
+* Configure ResolutionServer in the ResolutionServer subdirectory with <code>CPPFLAGS=-I$BWPY_DIR/usr/include LDFLAGS=-L$BWPY_DIR/usr/lib ./configure</code>
+
 * Now configure and build ResolutionServer.  The link step may still fail because of a missing library <code>-lutil</code>.  Add this to the LIBS macro in the Makefile.
 
 === Build Interactive Client ===
