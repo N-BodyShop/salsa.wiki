@@ -73,18 +73,11 @@ Setting up a python build on a CrayXE is tricky.  Here are the steps on Blue Wat
 
 * Load the python module with <code>module load bwpy</code>.
 
-* Perform a charm++ build:
+* Perform a charm++ build, pointing at the python directory:
 
 <code>
-./build ChaNGa gni-crayxe hugepages -j4 -O2
+./build ChaNGa gni-crayxe hugepages --basedir=$BWPY_DIR/usr -j4 -O2
 </code>
-
-* This does not find the Python library.  Make sure that it is loaded with <code>module load bw-python</code>, then <code>cd tmp</code>, and reconfigure charm with
-
-<code>CPPFLAGS=/sw/xe/bwp-interp/2.7.5/cnl4.0_gnu4.8.2/include OPTS_LD=-L/sw/xe/bwp-interp/2.7.5/cnl4.0_gnu4.8.2/lib ./configure
-</code>
-
-then <code>make -j 4 ChaNGa OPTS="-O2"</code> to compile the python libraries.
 
 * Now configure and build ResolutionServer.  The link step may still fail because of a missing library <code>-lutil</code>.  Add this to the LIBS macro in the Makefile.
 
