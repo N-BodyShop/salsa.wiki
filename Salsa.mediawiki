@@ -71,10 +71,12 @@ export XERCESCROOT=/path_to_salsa/salsa/xercesc
 
 Setting up a python build on a CrayXE is tricky.  Here are the steps on Blue Waters:
 
+* Load the python module with <code>module load bwpy</code>.
+
 * Perform a charm++ build:
 
 <code>
-./build ChaNGa gemini_gni-crayxe hugepages -j4 -O2
+./build ChaNGa gni-crayxe hugepages -j4 -O2
 </code>
 
 * This does not find the Python library.  Make sure that it is loaded with <code>module load bw-python</code>, then <code>cd tmp</code>, and reconfigure charm with
