@@ -83,7 +83,7 @@ Setting up a python build on a CrayXE is tricky.  Here are the steps on Blue Wat
 
 * Configure ResolutionServer in the ResolutionServer subdirectory with <code>CPPFLAGS=-I$BWPY_DIR/usr/include LDFLAGS=-L$BWPY_DIR/usr/lib ./configure</code>
 
-* Now make ResolutionServer.  There may still be a few issues.  One is that PYTHON_INCLUDE_DIR might not be set correctly in the Makefile.  It should be set to $(BWPY_DIR)/usr/include/python2.7.  Also, the link step may still fail because of a missing library <code>-lutil</code> and <code>-ldl</code>.  Add these to the LIBS macro in the Makefile.
+* Now make ResolutionServer.  There are a few issues.  One is that PYTHON_INCLUDE_DIR might not be set correctly in the Makefile.  It should be set to $(BWPY_DIR)/usr/include/python2.7.  Then linking needs to be dynamic to avoid an odd shared library bug: add "-Wl,-rpath,$(BWPY_DIR)/usr/lib -dynamic" to LDFLAGS.  Also, the link step may still fail because of a missing library <code>-lutil</code> and <code>-ldl</code>.  Add these to the LIBS macro in the Makefile.
 
 === Build Interactive Client ===
 
